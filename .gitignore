@@ -1,0 +1,38 @@
+# ---- Java / build ----
+*.class
+*.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+target/
+build/
+out/
+*.war
+*.ear
+hs_err_pid*.log
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+nbproject/private/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Node / misc tooling ----
+node_modules/
+package-lock.json
+.yarn/
+
+# ---- Bộ khung file trung gian khi ghép tài liệu ----
+_parts/
+_build/
+
+# ---- Bài nộp đã compile (giữ file .java, bỏ file build) ----
+answers/*.class

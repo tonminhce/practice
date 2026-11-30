@@ -5,7 +5,9 @@
 > **7 nhóm bài tập — mỗi bài đều là một tình huống nghiệp vụ kèm code khung sẵn để bạn điền.**
 > `05` (OOP), `07` (Java Core), `08` (SQL), `09` (Concurrency), `10` (Redis), `11` (Kafka) là **bài tập tình huống** — đọc đề, điền code, tự test.
 >
-> 🧠 **Cách đọc "bản chất":** mỗi khái niệm trong `05/06/10/11` được trả lời theo 3 câu: **là gì → tại sao thiết kế như vậy → đánh đổi gì / khi nào hỏng**. Đó là phần phân biệt Middle với Senior.
+> 🧠 **Cách đọc "bản chất":** mỗi khái niệm trong `05/06/10/11/12` được trả lời theo 3 câu: **là gì → tại sao thiết kế như vậy → đánh đổi gì / khi nào hỏng**. Đó là phần phân biệt Middle với Senior.
+>
+> 📚 **File 12** (`12-interview-question-bank.md`) là **bank 190 câu hỏi phỏng vấn 2 giờ** + 15 bài system design + 3 kịch bản mock — dùng để **tự kiểm tra** trước khi vào phòng thi.
 
 ---
 
@@ -63,7 +65,7 @@
 
 ---
 
-## 2. Bảy trụ cột kiến thức
+## 2. Tám trụ cột kiến thức
 
 ### A. Java Core
 OOP, `==` vs `equals`/`hashCode`, String & immutability, Collections (HashMap/HashSet/ArrayList), Exception hierarchy, Generics & type erasure, Stream API, Optional, JVM memory model, GC, class loading, Java 8/11/17/21/25 features.
@@ -85,6 +87,12 @@ Event loop & I/O threads, storage engine (**SDS, dict + incremental rehash, list
 
 ### G. Kafka hâu sâu (`11-kafka-deep-dive.md`)
 **Append-only log** (partition = log, offset = vị trí, không phải id), file system là log (segment + sparse index + page cache), luồng Producer (RecordAccumulator, batching, nén, `acks`, ISR, idempotence PID+sequence, transactions), luồng Consumer (offset commit, `__consumer_offsets`, at-least-once), **consumer group & rebalance** (eager vs cooperative, KIP-848, 3 tham số dễ nhầm), retention & compaction, **KRaft** (vì sao bỏ ZooKeeper), partitioning/hot key/sticky partitioner, exactly-once **đúng phạm vi** + dual write → outbox + Debezium, Connect & Schema Registry, điều chỉnh hiệu năng, lag & vận hành, anti-pattern, so sánh RabbitMQ/Pulsar/SQS/Redis Streams, 30 câu hỏi phỏng vấn.
+
+### H. Hạ tầng & phỏng vấn 2 giờ (`12-interview-question-bank.md`)
+**Docker** (25): client/daemon/containerd/runc/moby, image layer + overlayfs + whiteout, multi-stage build, BuildKit cache mount, Compose v5 (`depends_on` ≠ healthy), resources, capabilities/seccomp/read-only, `docker.sock` là rủi ro, CI/CD + cosign + SBOM.
+**Kubernetes** (50): control plane & reconcile loop, Pod/Deployment/StatefulSet/DaemonSet, scheduling & QoS & taints, Service/DNS/Ingress/NetworkPolicy/CNI, ConfigMap/Secret, PV/PVC/StatefulSet volume, liveness vs readiness vs startup, HPA/VPA/Cluster Autoscaler/KEDA, rolling update & canary, RBAC/Pod Security Admission/supply chain, **troubleshooting** (Pending, CrashLoopBackOff, OOMKilled, ImagePullBackOff, service không route, conntrack).
+**System Design** (khung + 15 bài + 12 câu): framework 5 bước, 12 câu hỏi phải hỏi khách hàng, công thức QPS/storage/bandwidth/Little's Law, URL shortener, chat, news feed, flash sale, rate limiter, notification, video streaming, search, ride-hailing, payment ledger, job scheduler, analytics, multi-tenant SaaS, upload, recommendation.
+**Ngoài ra**: 32 câu Kafka đào sâu, 22 câu Redis, 30 câu Java/SQL/OOP rapid-fire, 18 câu observability/CI-CD/security, 3 kịch bản mock 2 giờ, cheat sheet "triệu chứng → nguyên nhân → kiểm tra → sửa".
 
 ---
 
@@ -180,6 +188,10 @@ java-mid-interview/
 ├── 09-concurrency-scenarios.md★ CTS1–CTS8 (bài tình huống concurrency)
 ├── 10-redis-deep-dive.md      ★ RED1–RED8 (Redis bản chất + 30 câu hỏi)
 ├── 11-kafka-deep-dive.md      ★ KF1–KF7  (Kafka bản chất + 30 câu hỏi)
+├── 12-interview-question-bank.md ★ 190 câu hỏi + 15 bài system design + 3 mock 2h
+│                                  (Docker 25 · K8s 50 · Kafka 32 · Redis 22
+│                                   · System Design 27 · Java/SQL/OOP 30
+│                                   · Observability/CI-CD/Security 18)
 └── answers/                   <- bạn lưu code của mình vào đây
     ├── C1.java
     ├── O1.java
@@ -187,6 +199,7 @@ java-mid-interview/
     ├── SQ1.sql
     ├── CTS1.java
     ├── RED1.java
+    ├── KF1.java
     └── ...
 ```
 
@@ -202,12 +215,14 @@ javac O1.java && java O1
 
 ## 6. Bắt đầu
 
-**Có 2 lối vào, chọn theo tình huống:**
+**Có 4 lối vào, chọn theo tình huống:**
 
 **Lối A — muốn ôn lý thuyết chắc trước:** mở `01-java-core.md`, đọc **Phần 1: Lý thuyết** + **Phần 2: Test nhanh** (15 câu), trả lời 15 câu đó cho tôi **bằng câu chữ, không cần đúng hết** — tôi sẽ chấm và đưa bạn vào C1.
 
 **Lối B — muốn làm bài tình huống ngay (đúng tinh thần yêu cầu):** mở `05-oop-patterns.md`, làm **O1** — bài "Payment: MoMo vs ZaloPay, thêm gateway mới không được sửa code cũ". Bài đó có sẵn code khung `BadPaymentProcessor` để bạn refactor, kèm câu hỏi phỏng vấn và tiêu chí chấm.
 
 **Lối C — đã đi qua Java/SQL/MT, giờ mở rộng sang hạ tầng:** đọc `10-redis-deep-dive.md` rồi `11-kafka-deep-dive.md`. Hai file này viết theo kiểu **"bản chất"**: mỗi khái niệm trả lời *là gì → tại sao thiết kế như vậy → đánh đổi gì*. Đọc Phần 1 trước, làm bài tập sau.
+
+**Lối D — sắp vào phòng phỏng vấn 2 giờ, cần biết sẽ bị hỏi gì:** mở `12-interview-question-bank.md`. File này có **190 câu hỏi** (Docker 25 · Kubernetes 50 · Kafka 32 · Redis 22 · System Design 27 · Java/SQL/OOP 30 · Observability 18) + **15 bài system design** + **3 kịch bản mock 2 giờ**. Bắt đầu ở **PHẦN 0** (khung 2 giờ, time-box, bảng "câu nào hỏi khi nào") — đó là thứ quyết định bạn có hỏi đúng hướng không.
 
 Lưu ý: **đừng tra Google khi trả lời test nhanh** — mục tiêu là biết mình nhớ được bao nhiêu. Với bài tình huống thì được phép tra lý thuyết, nhưng **không được tra lời giải**.
